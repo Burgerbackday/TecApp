@@ -1,0 +1,4 @@
+[
+  { "id": "replica1", "url": "http://localhost:3001" },
+  { "id": "replica2", "url": "http://localhost:3002" }
+]

@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tecapp-primary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tecapp
+      role: primary
+  template:
+    metadata:
+      labels:
+        app: tecapp
+        role: primary
+    spec:
+      containers:
+        - name: tecapp-primary
+          image: tecapp-backend:1.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ROLE
+              value: "primary"
